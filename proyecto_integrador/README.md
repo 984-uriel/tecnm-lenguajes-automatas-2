@@ -23,6 +23,17 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\verificar-hito1-window
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\practicar-hito1-windows.ps1
 ```
 
+Si la ejecución de scripts de PowerShell está deshabilitada en el equipo
+(política `Restricted`), usa los accesos directos `.cmd` equivalentes, que ya
+lanzan PowerShell con `-ExecutionPolicy Bypass`:
+
+```powershell
+.\verificar-hito1-windows.cmd
+.\verificar-windows.cmd
+.\practicar-hito1-windows.cmd
+.\practicar-windows.cmd
+```
+
 Los ocho casos propios están en `pruebas/hito1/`; `tests/` y `src/` permanecen sin cambios en esta actualización. `make test` incluye también las pruebas propias del Hito 1. Las etapas posteriores que ya existen se conservan y no amplían el alcance de esta entrega.
 
 El tag [`v0.1-hito1`](https://github.com/josue6martin/tecnm-lenguajes-automatas-2/tree/v0.1-hito1) ya estaba publicado sobre `3e09970377805c528cccd4936de765530bf96d00`; se conserva. Este complemento documental está en la rama `main`. La auditoría personal, las aportaciones de cada integrante y la demo requieren participación real del equipo.
@@ -121,6 +132,9 @@ generado durante esta conversación.
 
 - [Diseño](docs/diseno.md) y [optimización](docs/optimizacion.md).
 - [Guion de demo](docs/demo.md), [avances](docs/avances.md).
+- Guiones por integrante: [Hito 1](docs/guion-por-integrante-hito1.md),
+  [Hito 2](docs/guion-por-integrante-hito2.md),
+  [Hito 3](docs/guion-por-integrante-hito3.md).
 - Entregas: [Hito 1](docs/entrega_hito1.md), [Hito 2](docs/entrega_hito2.md),
   [Hito 3](docs/entrega_hito3.md), [Hito 4](docs/entrega_hito4.md).
 
