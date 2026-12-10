@@ -1,5 +1,43 @@
 # Proyecto Integrador · Lenguajito
 
+## Hito 4 · estado final de la entrega (sesión 40)
+
+El backend está entregado y verificado. `--asm` produce ensamblador AT&T con
+`.text`, `.globl main`, prólogo (`pushq %rbp` / `movq %rsp,%rbp`) y epílogo
+(`leave` / `ret`); `make demo-bin` deja el ELF `build/anidado` y el workflow
+ejecuta `readelf -h build/anidado` en Linux en cada corrida.
+
+Verificación local del **2026-12-10** con gcc 16.2.0 y
+`-std=c11 -Wall -Wextra -Werror -O2` (sin advertencias):
+
+| Comando | Resultado |
+| :--- | :--- |
+| `python tests\run.py --hito4` | 16/16 |
+| `python tests\run.py` | 20/20 |
+| `python pruebas\run.py` | 32/32 |
+| `python pruebas\run_hito1.py` | 11/11 |
+| `pruebas/dce.c` (código muerto) | OK |
+
+El workflow completo corrió en verde el 2026-12-01 en
+[Linux](https://github.com/josue6martin/tecnm-lenguajes-automatas-2/actions/runs/46603270820)
+con sanitizers de memoria. Tags publicados el 2026-12-10: `v0.4-hito4` y
+`v1.0-hito4`.
+
+- Entrega y bitácora C-R-E-O: [docs/entrega_hito4.md](docs/entrega_hito4.md).
+- Guion de la demo de 5 minutos: [docs/guion-por-integrante-hito4.md](docs/guion-por-integrante-hito4.md).
+
+```bash
+cd proyecto_integrador
+make
+make test-hito4   # 16/16
+make test         # 20/20 + propias + DCE
+make demo-bin     # ELF build/anidado
+readelf -h build/anidado
+```
+
+Pendientes del equipo: ensayar y presentar la demo de 5 minutos, aceptar la
+implementación y registrar las aportaciones individuales.
+
 ## Entrega actual del Hito 1
 
 El Hito 1 comprende tokens con posiciones, tres AST, aceptación de programas válidos y diagnósticos S01/E01. La evidencia real muestra **4/4 pruebas oficiales en Linux** y **4/4 oficiales más 8/8 propias en Windows**. La [verificación automática del commit 069a723](https://github.com/josue6martin/tecnm-lenguajes-automatas-2/actions/runs/42265588230) también confirmó en Linux 4/4 oficiales, 8/8 propias y 20/20 generales.
@@ -134,7 +172,8 @@ generado durante esta conversación.
 - [Guion de demo](docs/demo.md), [avances](docs/avances.md).
 - Guiones por integrante: [Hito 1](docs/guion-por-integrante-hito1.md),
   [Hito 2](docs/guion-por-integrante-hito2.md),
-  [Hito 3](docs/guion-por-integrante-hito3.md).
+  [Hito 3](docs/guion-por-integrante-hito3.md),
+  [Hito 4](docs/guion-por-integrante-hito4.md).
 - Entregas: [Hito 1](docs/entrega_hito1.md), [Hito 2](docs/entrega_hito2.md),
   [Hito 3](docs/entrega_hito3.md), [Hito 4](docs/entrega_hito4.md).
 
